@@ -22,17 +22,20 @@ const mexicanFoods = new Set([
   'garlic',
 ]);
 
-const weekDays = ['mon','tue','wed','thu','fri','sat','sun'];
+//================================================================
+// 118. Enhanced Object Literals
+//================================================================
+const weekDays = ['Lunes','Martes','Miercoles','Jueves','Viernes','Sabado','Domingo'];
 const openingHours = {
 	[weekDays[3]]: {
 		open: 12,
 		close: 22,
 	},
-	[weekDays[4]: {
+	[weekDays[4]]: {
 		open: 11,
 		close: 23,
 	},
-	[`day-${2 + 4}`]: {
+	[weekDays[5]]: {
 		open: 0, // Open 24 hours
 		close: 24,
 	},
@@ -70,10 +73,38 @@ const restaurant = {
 };
 
 //================================================================
-// 118. Enhanced Object Literals
+// 119. Optional Chaining (?.)
 //================================================================
+// This is also a newst function for objects and arrays
 
+if(restaurant.openingHours && restaurant.openingHours.mon)console.log(restaurant.openingHours.mon.open);
 
+// OPTIONAL CHAINING
+console.log(restaurant.openingHours.mon?.open); // If the propertie exits, it opens it, but if not, it doesn't
+console.log(restaurant.openingHours?.mon?.open); // In a few more properties, more than just one
+
+// EXAMPLE REAL WORLD
+
+const myDays = ['Lunes','Martes','Miercoles','Jueves','Viernes','Sabado','Domingo'];
+for(const dia of myDays){
+	console.log();
+	const abriendo = restaurant.openingHours[dia]?.open ?? 'closed';
+	console.log(`On ${dia}, we open at ${abriendo}`);
+}
+
+// METHODS
+console.log(restaurant.order?.(0,1) ?? 'Method does not exist');
+console.log(restaurant.orderRisotto?.(0,1) ?? 'Method does not exist');
+// Array: Check if an array is empty
+const users = [{name: 'Alejandro', email: 'Hola@icloud.net'}];
+// This is the small way
+console.log(users[0]?.name ?? 'User array empty');
+// This is the long way
+if(users.length > 0){
+	console.log(users[0].name);
+}else{
+	console.log(`User array is empty`);
+}
 
 
 /*
